@@ -458,6 +458,9 @@ namespace Insthync.CameraAndInput
 
         public void UnToggle()
         {
+            // Clear the pre-toggle state first, otherwise OnPointerUp re-toggles
+            // and toggles in the same group un-toggle each other forever
+            PreToggled = false;
             OnPointerUp(new PointerEventData(EventSystem.current));
             onPointerUp?.Invoke();
             UpdateToggle(false);
